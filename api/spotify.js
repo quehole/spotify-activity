@@ -180,7 +180,7 @@ function renderIdleCard() {
     <text
       x="39"
       y="33"
-      font-family="Roboto"
+      font-family="Arial, Helvetica, sans-serif"
       font-size="10"
       font-weight="700"
       letter-spacing="1.6"
@@ -190,7 +190,7 @@ function renderIdleCard() {
     <text
       x="436"
       y="33"
-      font-family="Roboto"
+      font-family="Arial, Helvetica, sans-serif"
       font-size="10"
       font-weight="700"
       letter-spacing="1.3"
@@ -252,7 +252,7 @@ function renderIdleCard() {
     <text
       x="151"
       y="111"
-      font-family="Roboto"
+      font-family="Arial, Helvetica, sans-serif"
       font-size="21"
       font-weight="700"
       fill="#FFFFFF"
@@ -261,7 +261,7 @@ function renderIdleCard() {
     <text
       x="151"
       y="137"
-      font-family="Roboto"
+      font-family="Arial, Helvetica, sans-serif"
       font-size="13"
       font-weight="400"
       fill="#92999E"
@@ -278,7 +278,7 @@ function renderIdleCard() {
     <text
       x="165"
       y="170"
-      font-family="Roboto"
+      font-family="Arial, Helvetica, sans-serif"
       font-size="10"
       font-weight="500"
       letter-spacing="0.6"
@@ -298,7 +298,7 @@ function renderIdleCard() {
     <text
       x="24"
       y="218"
-      font-family="Roboto"
+      font-family="Arial, Helvetica, sans-serif"
       font-size="10"
       font-weight="500"
       fill="#777F83"
@@ -307,7 +307,7 @@ function renderIdleCard() {
     <text
       x="436"
       y="218"
-      font-family="Roboto"
+      font-family="Arial, Helvetica, sans-serif"
       font-size="10"
       font-weight="500"
       fill="#777F83"
@@ -344,9 +344,9 @@ function renderCard(spotify, albumArtDataUri = null) {
     ? wrapText(album, 38)
     : [];
 
-  const titleSize = 22;
-  const artistSize = 15;
-  const albumSize = 12;
+  const titleSize = 23;
+  const artistSize = 16;
+  const albumSize = 13;
 
   const titleLineHeight = 27;
   const artistLineHeight = 21;
@@ -418,7 +418,7 @@ function renderCard(spotify, albumArtDataUri = null) {
 
     return `
       <text
-        font-family="Roboto"
+        font-family="Arial, Helvetica, sans-serif"
         font-size="${fontSize}"
         font-weight="${weight}"
         fill="${color}"
@@ -528,7 +528,7 @@ function renderCard(spotify, albumArtDataUri = null) {
       <text
         x="${artworkX + artworkSize / 2}"
         y="${artworkY + 78}"
-        font-family="Roboto"
+        font-family="Arial, Helvetica, sans-serif"
         font-size="46"
         font-weight="700"
         fill="#1ED760"
@@ -603,7 +603,7 @@ function renderCard(spotify, albumArtDataUri = null) {
     <text
       x="39"
       y="33"
-      font-family="Roboto"
+      font-family="Arial, Helvetica, sans-serif"
       font-size="10"
       font-weight="700"
       letter-spacing="1.6"
@@ -613,7 +613,7 @@ function renderCard(spotify, albumArtDataUri = null) {
     <text
       x="414"
       y="33"
-      font-family="Roboto"
+      font-family="Arial, Helvetica, sans-serif"
       font-size="10"
       font-weight="700"
       letter-spacing="1.3"
@@ -679,7 +679,7 @@ function renderCard(spotify, albumArtDataUri = null) {
     <text
       x="${progressX}"
       y="${height - 17}"
-      font-family="Roboto"
+      font-family="Arial, Helvetica, sans-serif"
       font-size="10"
       font-weight="500"
       fill="#92999E"
@@ -688,7 +688,7 @@ function renderCard(spotify, albumArtDataUri = null) {
     <text
       x="${progressX + progressWidth}"
       y="${height - 17}"
-      font-family="Roboto"
+      font-family="Arial, Helvetica, sans-serif"
       font-size="10"
       font-weight="500"
       fill="#92999E"
