@@ -338,11 +338,11 @@ function renderCard(spotify, albumArtDataUri = null) {
   const album = spotify.album || "";
 
   // Typography and text wrapping.
-  const titleLines = wrapText(title, 22);
-  const artistLines = wrapText(artist, 30);
+  const titleLines = wrapText(title, 24);
+  const artistLines = wrapText(artist, 34);
 
   const albumLines = album
-    ? wrapText(album, 34)
+    ? wrapText(album, 38)
     : [];
 
   const titleSize = 23;
@@ -374,31 +374,28 @@ function renderCard(spotify, albumArtDataUri = null) {
 
   // Dynamic height for longer text.
   const height = Math.max(
-    240,
-    textContentHeight + 150
+    250,
+    textContentHeight + 160
   );
 
-  // Main layout.
-  const artworkSize = 132;
-  const artworkX = 24;
+  // Main layout: keep the artwork and metadata comfortably inside
+  // the content area, with consistent space above the playback footer.
+  const artworkSize = 116;
+  const artworkX = 28;
+  const contentTop = 64;
+  const footerTop = height - 58;
+  const contentBottom = footerTop - 10;
+  const contentHeight = contentBottom - contentTop;
 
   const artworkY = Math.round(
-    (height - artworkSize) / 2
+    contentTop + (contentHeight - artworkSize) / 2
   );
 
-  const textX = 182;
-  const textTop = 66;
-  const textBottom = height - 64;
-
-  const availableTextHeight =
-    textBottom - textTop;
-
+  const textX = 166;
   let textY =
-    textTop +
-    Math.max(
-      0,
-      (availableTextHeight - textContentHeight) / 2
-    );
+    contentTop +
+    Math.max(0, (contentHeight - textContentHeight) / 2) +
+    titleSize;
 
   // Text generation.
   function makeText(
