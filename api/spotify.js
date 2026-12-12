@@ -1,6 +1,5 @@
 
 const sharp = require("sharp");
-const { Resvg } = require("@resvg/resvg-js");
 const fs = require("fs");
 const path = require("path");
 
@@ -713,27 +712,6 @@ function renderCard(spotify, albumArtDataUri = null) {
 
 
 // ==========================================
-// RENDER SVG INTO PNG
-// ==========================================
-
-function renderPNG(svg) {
-  const renderer = new Resvg(svg, {
-    fitTo: {
-      mode: "width",
-      value: 1380
-    },
-    font: {
-      fontFiles: [FONT_PATH],
-      loadSystemFonts: false,
-      defaultFontFamily: "Roboto"
-    }
-  });
-
-  return renderer.render().asPng();
-}
-
-
-// ==========================================
 // API ENDPOINT
 // ==========================================
 
@@ -748,7 +726,7 @@ module.exports = async (req, res) => {
   res.setHeader("Expires", "0");
   res.setHeader("Surrogate-Control", "no-store");
   res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Content-Type", "image/png");
+  res.setHeader("Content-Type", "image/svg+xml; charset=utf-8");
 
   try {
 
@@ -801,9 +779,7 @@ module.exports = async (req, res) => {
       albumArtDataUri
     );
 
-    const png = renderPNG(svg);
-
-    return res.status(200).send(png);
+    return res.status(200).send(svg);
 
   } catch (error) {
 
@@ -812,9 +788,8 @@ module.exports = async (req, res) => {
     try {
 
       const fallbackSvg = renderCard(null);
-      const fallbackPng = renderPNG(fallbackSvg);
 
-      return res.status(200).send(fallbackPng);
+      return res.status(200).send(fallbackSvg);
 
     } catch (fallbackError) {
 
