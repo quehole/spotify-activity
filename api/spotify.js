@@ -102,7 +102,7 @@ async function fetchAlbumArtwork(url) {
     }
 
     const png = await sharp(buffer)
-      .resize(132, 132, {
+      .resize(396, 396, {
         fit: "cover",
         position: "centre"
       })
@@ -722,7 +722,8 @@ function renderCard(spotify, albumArtDataUri = null) {
 function renderPNG(svg) {
   const renderer = new Resvg(svg, {
     fitTo: {
-      mode: "original"
+      mode: "width",
+      value: 1380
     },
     font: {
       fontFiles: [FONT_PATH],
