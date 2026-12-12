@@ -338,23 +338,23 @@ function renderCard(spotify, albumArtDataUri = null) {
   const album = spotify.album || "";
 
   // Typography and text wrapping.
-  const titleLines = wrapText(title, 24);
+  const titleLines = wrapText(title, 25);
   const artistLines = wrapText(artist, 34);
 
   const albumLines = album
     ? wrapText(album, 38)
     : [];
 
-  const titleSize = 23;
-  const artistSize = 16;
-  const albumSize = 13;
+  const titleSize = 22;
+  const artistSize = 15;
+  const albumSize = 12;
 
-  const titleLineHeight = 29;
-  const artistLineHeight = 23;
-  const albumLineHeight = 19;
+  const titleLineHeight = 27;
+  const artistLineHeight = 21;
+  const albumLineHeight = 17;
 
-  const gapTitleArtist = 10;
-  const gapArtistAlbum = 7;
+  const gapTitleArtist = 9;
+  const gapArtistAlbum = 6;
 
   const titleHeight =
     titleLines.length * titleLineHeight;
@@ -380,7 +380,7 @@ function renderCard(spotify, albumArtDataUri = null) {
 
   // Main layout: keep the artwork and metadata comfortably inside
   // the content area, with consistent space above the playback footer.
-  const artworkSize = 116;
+  const artworkSize = 128;
   const artworkX = 28;
   const contentTop = 64;
   const footerTop = height - 58;
@@ -391,7 +391,7 @@ function renderCard(spotify, albumArtDataUri = null) {
     contentTop + (contentHeight - artworkSize) / 2
   );
 
-  const textX = 166;
+  const textX = 178;
   let textY =
     contentTop +
     Math.max(0, (contentHeight - textContentHeight) / 2) +
