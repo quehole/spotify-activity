@@ -30,7 +30,7 @@ The Discord user ID is currently set to `794143054117601310` in `api/spotify.js`
     <img src="https://lanyard.cnrad.dev/api/794143054117601310?hideTimestamp=true&idleMessage=I've%20got%20nothing%20to%20do!!" height="150" alt="Discord presence">
   </a>
   <a href="https://open.spotify.com/user/6kko55cnc7uj7uw017830ddjr">
-    <img src="https://YOUR-PROJECT.vercel.app/api/spotify" height="150" alt="Spotify listening activity">
+    <img src="https://YOUR-PROJECT.vercel.app/api/spotify" width="460" alt="Spotify listening activity">
   </a>
 </div>
 ```
