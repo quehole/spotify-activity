@@ -125,14 +125,14 @@ function shorten(value, max) {
 }
 
 function renderIdleCard() {
-  return \`<svg xmlns="http://www.w3.org/2000/svg" width="520" height="196" viewBox="0 0 520 196">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="520" height="196" viewBox="0 0 520 196">
   <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#202722"/><stop offset="1" stop-color="#101511"/></linearGradient><linearGradient id="glow"><stop stop-color="#1ed760" stop-opacity=".16"/><stop offset="1" stop-color="#1ed760" stop-opacity="0"/></linearGradient></defs>
   <rect width="519" height="195" x=".5" y=".5" rx="18" fill="url(#bg)" stroke="#354139"/><rect x="1" y="1" width="518" height="194" rx="18" fill="url(#glow)"/>
   <circle cx="27" cy="27" r="4" fill="#77827a"/><text x="40" y="31" fill="#dce5de" font-family="Arial" font-size="10" font-weight="700" letter-spacing="1.5">SPOTIFY</text><text x="493" y="31" text-anchor="end" fill="#87918a" font-family="Arial" font-size="10" letter-spacing="1.2">NOT PLAYING</text>
   <path d="M24 47H496" stroke="#303a33"/><rect x="26" y="62" width="112" height="112" rx="13" fill="#202b23" stroke="#344b39"/>
   <g transform="translate(82 118)" fill="none" stroke="#1ed760" stroke-width="3.5" stroke-linecap="round"><path d="M-10 9V-13L12-17V4"/><ellipse cx="-15" cy="11" rx="5" ry="4" fill="#1ed760" stroke="none"/><ellipse cx="7" cy="7" rx="5" ry="4" fill="#1ed760" stroke="none"/></g>
   <text x="158" y="103" fill="#f4f7f4" font-family="Arial" font-size="21" font-weight="700">Nothing playing</text><text x="158" y="129" fill="#a3ada5" font-family="Arial" font-size="13">Your next track will appear here.</text><circle cx="161" cy="153" r="3" fill="#77827a"/><text x="172" y="157" fill="#87918a" font-family="Arial" font-size="10" letter-spacing=".8">WAITING FOR PLAYBACK</text><path d="M24 181H496" stroke="#303a33"/>
-</svg>\`;
+</svg>`;
 }
 
 function renderCard(spotify, albumArtDataUri = null) {
@@ -145,20 +145,20 @@ function renderCard(spotify, albumArtDataUri = null) {
   const duration = Math.max(0, end - start);
   const elapsed = duration ? clamp(Date.now() - start, 0, duration) : 0;
   const progress = duration ? elapsed / duration : 0;
-  const url = spotify.track_id ? \`https://open.spotify.com/track/\${encodeURIComponent(spotify.track_id)}\` : "https://open.spotify.com/";
+  const url = spotify.track_id ? `https://open.spotify.com/track/${encodeURIComponent(spotify.track_id)}` : "https://open.spotify.com/";
   const art = albumArtDataUri
-    ? \`<image href="\${albumArtDataUri}" x="26" y="58" width="112" height="112" preserveAspectRatio="xMidYMid slice" clip-path="url(#cover)"/>\`
-    : \`<rect x="26" y="58" width="112" height="112" rx="12" fill="#202b23"/><text x="82" y="128" text-anchor="middle" fill="#1ed760" font-family="Arial" font-size="48">♫</text>\`;
-  return \`<svg xmlns="http://www.w3.org/2000/svg" width="520" height="196" viewBox="0 0 520 196">
+    ? `<image href="${albumArtDataUri}" x="26" y="58" width="112" height="112" preserveAspectRatio="xMidYMid slice" clip-path="url(#cover)"/>`
+    : `<rect x="26" y="58" width="112" height="112" rx="12" fill="#202b23"/><text x="82" y="128" text-anchor="middle" fill="#1ed760" font-family="Arial" font-size="48">♫</text>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="520" height="196" viewBox="0 0 520 196">
   <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#202722"/><stop offset="1" stop-color="#101511"/></linearGradient><linearGradient id="progress"><stop stop-color="#1ed760"/><stop offset="1" stop-color="#70efa0"/></linearGradient><linearGradient id="glow"><stop stop-color="#1ed760" stop-opacity=".12"/><stop offset="1" stop-color="#1ed760" stop-opacity="0"/></linearGradient><clipPath id="cover"><rect x="26" y="58" width="112" height="112" rx="12"/></clipPath></defs>
   <rect width="519" height="195" x=".5" y=".5" rx="18" fill="url(#bg)" stroke="#354139"/><rect x="1" y="1" width="518" height="194" rx="18" fill="url(#glow)"/>
   <circle cx="27" cy="27" r="4" fill="#1ed760"/><text x="40" y="31" fill="#dce5de" font-family="Arial" font-size="10" font-weight="700" letter-spacing="1.5">NOW PLAYING</text><text x="493" y="31" text-anchor="end" fill="#87918a" font-family="Arial" font-size="10" letter-spacing="1.2">SPOTIFY</text><path d="M24 47H496" stroke="#303a33"/>
-  <rect x="25" y="57" width="114" height="114" rx="13" fill="#344139"/>\${art}
-  <text x="158" y="91" fill="#f4f7f4" font-family="Arial" font-size="20" font-weight="700">\${esc(title)}</text><text x="158" y="117" fill="#c5cec7" font-family="Arial" font-size="14">\${esc(artist)}</text><text x="158" y="140" fill="#87918a" font-family="Arial" font-size="12">\${esc(album || "Spotify")}</text>
+  <rect x="25" y="57" width="114" height="114" rx="13" fill="#344139"/>${art}
+  <text x="158" y="91" fill="#f4f7f4" font-family="Arial" font-size="20" font-weight="700">${esc(title)}</text><text x="158" y="117" fill="#c5cec7" font-family="Arial" font-size="14">${esc(artist)}</text><text x="158" y="140" fill="#87918a" font-family="Arial" font-size="12">${esc(album || "Spotify")}</text>
   <rect x="158" y="151" width="72" height="19" rx="9.5" fill="#1ed760" fill-opacity=".13"/><circle cx="170" cy="160.5" r="3" fill="#1ed760"/><text x="179" y="164" fill="#7ce9a2" font-family="Arial" font-size="9" font-weight="700" letter-spacing=".5">LISTENING</text>
-  <path d="M24 181H496" stroke="#303a33"/><text x="24" y="177" fill="#87918a" font-family="Arial" font-size="9">\${formatTime(elapsed)}</text><text x="496" y="177" text-anchor="end" fill="#87918a" font-family="Arial" font-size="9">\${formatTime(duration)}</text>
-  <rect x="24" y="187" width="472" height="3" rx="1.5" fill="#354139"/><rect x="24" y="187" width="\${(472 * progress).toFixed(2)}" height="3" rx="1.5" fill="url(#progress)"/><a href="\${esc(url)}"><rect x="1" y="1" width="518" height="194" rx="18" fill="transparent"/></a>
-</svg>\`;
+  <path d="M24 181H496" stroke="#303a33"/><text x="24" y="177" fill="#87918a" font-family="Arial" font-size="9">${formatTime(elapsed)}</text><text x="496" y="177" text-anchor="end" fill="#87918a" font-family="Arial" font-size="9">${formatTime(duration)}</text>
+  <rect x="24" y="187" width="472" height="3" rx="1.5" fill="#354139"/><rect x="24" y="187" width="${(472 * progress).toFixed(2)}" height="3" rx="1.5" fill="url(#progress)"/><a href="${esc(url)}"><rect x="1" y="1" width="518" height="194" rx="18" fill="transparent"/></a>
+</svg>`;
 }
 
 // ==========================================
