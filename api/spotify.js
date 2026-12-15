@@ -87,10 +87,30 @@ function renderCard(spotify, albumArtDataUri = null) {
   const title = shorten(spotify.song || "Unknown track", 34);
   const artist = shorten(spotify.artist || "Unknown artist", 46);
   const album = shorten(spotify.album || "", 50);
-  const start = Number(spotify.timestamps?.start || 0);
-  const end = Number(spotify.timestamps?.end || 0);
-  const duration = Math.max(0, end - start);
-  const elapsed = duration ? clamp(Date.now() - start, 0, duration) : 0;
+  // Discord/Lanyard timestamps are Unix milliseconds. Normalize defensively
+  // because some integrations may serialize them as Unix seconds.
+  const toUnixMs = (value) => {
+    const timestamp = Number(value);
+    if (!Number.isFinite(timestamp) || timestamp <= 0) return 0;
+    return timestamp < 1e12 ? timestamp * 1000 : timestamp;
+  };
+
+  const start = toUnixMs(spotify.timestamps?.start);
+  const end = toUnixMs(spotify.timestamps?.end);
+  const rawDuration = end - start;
+
+  // Reject malformed or implausible timestamp ranges instead of pinning the
+  // progress bar at 100% or displaying a bogus duration.
+  const duration =
+    Number.isFinite(rawDuration) && rawDuration >= 1000 && rawDuration <= 24 * 60 * 60 * 1000
+      ? rawDuration
+      : 0;
+
+  const now = Date.now();
+  const rawElapsed = start ? now - start : 0;
+  const elapsed = duration
+    ? clamp(Number.isFinite(rawElapsed) ? rawElapsed : 0, 0, duration)
+    : 0;
   const progress = duration ? elapsed / duration : 0;
   const url = spotify.track_id ? `https://open.spotify.com/track/${encodeURIComponent(spotify.track_id)}` : "https://open.spotify.com/";
   const art = albumArtDataUri
