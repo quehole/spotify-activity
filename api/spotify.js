@@ -71,7 +71,7 @@ function shorten(value, max) {
 }
 
 function renderIdleCard() {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="520" height="267" viewBox="0 0 520 267">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="534" viewBox="0 0 520 267">
   <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#202722"/><stop offset="1" stop-color="#101511"/></linearGradient><linearGradient id="glow"><stop stop-color="#1ed760" stop-opacity=".16"/><stop offset="1" stop-color="#1ed760" stop-opacity="0"/></linearGradient></defs>
   <rect x=".5" y=".5" width="519" height="266" rx="18" fill="url(#bg)" stroke="#354139"/><rect x="1" y="1" width="518" height="265" rx="18" fill="url(#glow)"/>
   <circle cx="27" cy="29" r="4" fill="#77827a"/><text x="40" y="33" fill="#dce5de" font-family="Arial" font-size="16" font-weight="700" letter-spacing="1.2">SPOTIFY</text><text x="493" y="33" text-anchor="end" fill="#87918a" font-family="Arial" font-size="16" letter-spacing="1">NOT PLAYING</text>
@@ -96,7 +96,7 @@ function renderCard(spotify, albumArtDataUri = null) {
   const art = albumArtDataUri
     ? `<image href="${albumArtDataUri}" x="28" y="70" width="128" height="128" preserveAspectRatio="xMidYMid slice" clip-path="url(#cover)"/>`
     : `<rect x="28" y="70" width="128" height="128" rx="13" fill="#202b23"/><text x="92" y="151" text-anchor="middle" fill="#1ed760" font-family="Arial" font-size="52">♫</text>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="520" height="267" viewBox="0 0 520 267">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="534" viewBox="0 0 520 267">
   <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#202722"/><stop offset="1" stop-color="#101511"/></linearGradient><linearGradient id="progress"><stop stop-color="#1ed760"/><stop offset="1" stop-color="#70efa0"/></linearGradient><linearGradient id="glow"><stop stop-color="#1ed760" stop-opacity=".12"/><stop offset="1" stop-color="#1ed760" stop-opacity="0"/></linearGradient><clipPath id="cover"><rect x="28" y="70" width="128" height="128" rx="13"/></clipPath></defs>
   <rect x=".5" y=".5" width="519" height="266" rx="18" fill="url(#bg)" stroke="#354139"/><rect x="1" y="1" width="518" height="265" rx="18" fill="url(#glow)"/>
   <circle cx="27" cy="29" r="4" fill="#1ed760"/><text x="40" y="33" fill="#dce5de" font-family="Arial" font-size="16" font-weight="700" letter-spacing="1.2">NOW PLAYING</text><text x="493" y="33" text-anchor="end" fill="#87918a" font-family="Arial" font-size="16" letter-spacing="1">SPOTIFY</text><path d="M24 51H496" stroke="#303a33"/>
