@@ -1,5 +1,4 @@
 
-const sharp = require("sharp");
 const fs = require("fs");
 const path = require("path");
 
@@ -100,15 +99,7 @@ async function fetchAlbumArtwork(url) {
       return null;
     }
 
-    const png = await sharp(buffer)
-      .resize(396, 396, {
-        fit: "cover",
-        position: "centre"
-      })
-      .png()
-      .toBuffer();
-
-    return `data:image/png;base64,${png.toString("base64")}`;
+    return `data:${contentType};base64,${buffer.toString("base64")}`;
 
   } catch (error) {
     console.error("Album artwork error:", error);
