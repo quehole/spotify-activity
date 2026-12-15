@@ -1,15 +1,6 @@
 
-const fs = require("fs");
-const path = require("path");
-
 const DISCORD_USER_ID =
   process.env.DISCORD_USER_ID || "794143054117601310";
-
-const FONT_PATH = path.join(
-  process.cwd(),
-  "fonts",
-  "Roboto.ttf"
-);
 
 const esc = (value = "") =>
   String(value).replace(/[&<>"']/g, (char) => ({
@@ -22,42 +13,6 @@ const esc = (value = "") =>
 
 const clamp = (value, min, max) =>
   Math.min(max, Math.max(min, value));
-
-function wrapText(value, maxChars) {
-  const words = String(value).split(/\s+/);
-  const lines = [];
-  let line = "";
-
-  for (const word of words) {
-    if (word.length > maxChars) {
-      if (line) {
-        lines.push(line);
-        line = "";
-      }
-
-      for (let i = 0; i < word.length; i += maxChars) {
-        lines.push(word.slice(i, i + maxChars));
-      }
-
-      continue;
-    }
-
-    const candidate = line
-      ? `${line} ${word}`
-      : word;
-
-    if (candidate.length > maxChars) {
-      if (line) lines.push(line);
-      line = word;
-    } else {
-      line = candidate;
-    }
-  }
-
-  if (line) lines.push(line);
-
-  return lines.length ? lines : [""];
-}
 
 function formatTime(milliseconds) {
   const seconds = Math.max(
@@ -79,7 +34,7 @@ async function fetchAlbumArtwork(url) {
       headers: {
         accept: "image/*"
       },
-      signal: AbortSignal.timeout(8000)
+      signal: AbortSignal.timeout(3000)
     });
 
     if (!response.ok) return null;
@@ -171,12 +126,6 @@ module.exports = async (req, res) => {
 
   try {
 
-    if (!fs.existsSync(FONT_PATH)) {
-      throw new Error(
-        `Roboto font not found: ${FONT_PATH}`
-      );
-    }
-
     // Fetch Discord presence.
     const response = await fetch(
       `https://api.lanyard.rest/v1/users/${DISCORD_USER_ID}`,
@@ -185,7 +134,8 @@ module.exports = async (req, res) => {
           accept: "application/json",
           "cache-control": "no-cache"
         },
-        cache: "no-store"
+        cache: "no-store",
+        signal: AbortSignal.timeout(5000)
       }
     );
 
@@ -214,7 +164,7 @@ module.exports = async (req, res) => {
           )
         : null;
 
-    // Generate PNG.
+    // Generate the SVG card.
     const svg = renderCard(
       spotify,
       albumArtDataUri
