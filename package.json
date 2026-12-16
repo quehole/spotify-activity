@@ -1,0 +1,15 @@
+{
+  "name": "spotify-activity-card",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A live Spotify activity card powered by Lanyard.",
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "dependencies": {},
+  "scripts": {
+    "dev": "vercel dev",
+    "test": "node test/card.test.js",
+    "build:font": "python3 scripts/build-font.py"
+  }
+}

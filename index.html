@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spotify activity card</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f1311;
+      --panel: #171d1a;
+      --line: #2a332e;
+      --text: #f2f5f3;
+      --dim: #a8b1ac;
+      --green: #1ed760;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.55 Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    }
+    main { width: 100%; max-width: 520px; }
+    h1 { margin: 0 0 8px; font-size: 1.6rem; line-height: 1.2; }
+    p { margin: 0 0 24px; color: var(--dim); }
+    /* Shown at its native size, exactly like it appears in a README. */
+    .preview { display: block; width: 100%; max-width: 480px; height: auto; aspect-ratio: 480 / 150; border-radius: 16px; }
+    h2 { margin: 32px 0 8px; font-size: 1rem; }
+    .snippet {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 14px 16px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    code {
+      flex: 1;
+      min-width: 0;
+      overflow-x: auto;
+      white-space: pre;
+      font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--text);
+    }
+    button {
+      flex: none;
+      padding: 6px 12px;
+      font: inherit;
+      font-size: 14px;
+      color: var(--bg);
+      background: var(--green);
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover { filter: brightness(1.08); }
+    button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    small { display: block; margin-top: 12px; color: var(--dim); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Spotify activity card</h1>
+    <p>Show what you're listening to on your GitHub profile. The progress bar and timer keep moving while the page is open.</p>
+
+    <img id="card" class="preview" src="/api/spotify" width="480" height="150" alt="What I'm listening to on Spotify">
+
+    <h2>Add it to your README</h2>
+    <div class="snippet">
+      <code id="snippet"></code>
+      <button id="copy" type="button">Copy</button>
+    </div>
+    <small>Keep <code style="display:inline">height="150"</code> (or remove it) so the text stays sharp. Smaller sizes shrink the text.</small>
+  </main>
+
+  <script>
+    const url = location.origin + "/api/spotify";
+    const snippet =
+      '<img src="' + url + '" height="150" alt="What I\u2019m listening to on Spotify">';
+    document.getElementById("snippet").textContent = snippet;
+
+    const copy = document.getElementById("copy");
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(snippet);
+        copy.textContent = "Copied";
+      } catch {
+        copy.textContent = "Press Ctrl+C";
+      }
+      setTimeout(() => (copy.textContent = "Copy"), 1800);
+    });
+
+    // Reload the card so the preview follows track changes.
+    const card = document.getElementById("card");
+    setInterval(() => { card.src = "/api/spotify?t=" + Date.now(); }, 20000);
+  </script>
+</body>
+</html>
